@@ -342,10 +342,6 @@ p { margin: 0; text-wrap: pretty; }
 .clip__progress span { display: block; height: 100%; border-radius: inherit; background: var(--accent-ink); transform-origin: left; transform: scaleX(0); }
 .clip.is-live .clip__progress { opacity: 1; }
 
-.clip figcaption { padding: 16px 4px 0; display: grid; gap: 4px; }
-.clip__tag { font: 600 12px/1.4 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
-.clip__title { font: 700 20px/1.2 var(--font-display); letter-spacing: -0.015em; }
-.clip__ka { font: 500 15px/1.3 var(--font-ka); color: var(--muted); }
 
 .listen__cta {
   margin-top: clamp(32px, 4vw, 48px);
