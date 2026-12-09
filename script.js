@@ -76,6 +76,84 @@
   document.fonts?.ready.then(onScroll);
   onScroll();
 
+  /* ---------- Listen: video clips ----------
+     Muted looping preview while a clip is on screen; a click plays it from
+     the start with sound and pauses the rest. Reduced motion or data saver:
+     no preview, poster only. */
+  const clips = [...document.querySelectorAll("[data-clip]")].map((el) => ({
+    el,
+    video: el.querySelector("video"),
+    bar: el.querySelector(".clip__progress span"),
+    visible: false,
+  }));
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData;
+  let live = null;
+
+  const safePlay = (v) => v.play().catch(() => {});
+
+  const preview = (c) => {
+    if (calm || live === c || !c.visible) return;
+    c.video.muted = true;
+    c.video.loop = true;
+    safePlay(c.video);
+  };
+
+  const stopLive = () => {
+    if (!live) return;
+    const c = live;
+    live = null;
+    c.el.classList.remove("is-live", "is-paused");
+    c.video.muted = true;
+    c.video.loop = true;
+    c.bar.style.transform = "scaleX(0)";
+    if (calm || !c.visible) c.video.pause(); else preview(c);
+  };
+
+  const goLive = (c) => {
+    if (live === c) {
+      // toggle pause on the clip that is already singing
+      if (c.video.paused) { safePlay(c.video); c.el.classList.remove("is-paused"); }
+      else { c.video.pause(); c.el.classList.add("is-paused"); }
+      return;
+    }
+    stopLive();
+    clips.forEach((o) => { if (o !== c) o.video.pause(); });
+    live = c;
+    c.el.classList.add("is-live");
+    c.el.classList.remove("is-paused");
+    c.video.loop = false;
+    c.video.muted = false;
+    c.video.currentTime = 0;
+    safePlay(c.video);
+  };
+
+  clips.forEach((c) => {
+    c.el.querySelector(".clip__frame").addEventListener("click", () => goLive(c));
+    c.video.addEventListener("ended", () => { if (live === c) stopLive(); });
+    c.video.addEventListener("timeupdate", () => {
+      if (live === c && c.video.duration) c.bar.style.transform = `scaleX(${c.video.currentTime / c.video.duration})`;
+    });
+  });
+
+  if ("IntersectionObserver" in window) {
+    const vio = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        const c = clips.find((x) => x.el === e.target);
+        c.visible = e.isIntersecting;
+        if (c.visible) {
+          if (c.video.preload === "none") c.video.preload = calm ? "metadata" : "auto";
+          preview(c);
+        } else if (live === c) {
+          c.video.pause();
+          c.el.classList.add("is-paused");
+        } else {
+          c.video.pause();
+        }
+      });
+    }, { threshold: 0.5 });
+    clips.forEach((c) => vio.observe(c.el));
+  }
+
   /* ---------- Copy buttons + toast ---------- */
   const toast = document.querySelector("[data-toast]");
   let toastTimer;
