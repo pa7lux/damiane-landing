@@ -1,0 +1,360 @@
+# Pages CMS: what Damiane can edit. Every save is a commit; Netlify rebuilds the site
+# with build.mjs. If something is wrong (empty IBAN, missing video...), the build stops
+# and the previous version of the site stays online.
+#
+# In texts you can write these labels, they are filled in automatically:
+#   {date} Saturday, December 19   {day} December 19   {year} 2026
+#   {time} 9:00 PM                 {amount} €10
+
+media:
+  - name: images
+    label: Photos
+    icon: Image01
+    input: img
+    output: /img
+    categories: [image]
+    rename: safe
+    maxsize: 10MB
+  - name: videos
+    label: Videos
+    icon: Video01
+    input: video
+    output: /video
+    extensions: [mp4, mov, webm, jpg, jpeg, png, webp]
+    rename: safe
+    maxsize: 60MB
+
+content:
+  # ------------------------------------------------------------------ WORKSHOP
+  - name: workshop
+    label: Workshop
+    icon: Calendar03
+    type: file
+    path: content/workshop.json
+    operations: false
+    fields:
+      - name: starts_at
+        label: Date and time (Tbilisi)
+        description: "When the workshop starts, **Tbilisi time**. The countdown, the calendar file and every {date} / {time} on the page follow this."
+        type: date
+        required: true
+        options:
+          time: true
+          format: "yyyy-MM-dd'T'HH:mm"
+          step: 300
+      - name: duration
+        label: Duration
+        description: "For example *60–75 minutes*. The biggest number is used as the length in the calendar."
+        type: string
+        required: true
+      - name: title
+        label: Section title
+        type: string
+        required: true
+      - name: eyebrow
+        label: Small line above the title
+        type: string
+      - name: location
+        label: Location
+        type: string
+        required: true
+      - name: location_note_before
+        label: Location note, before the link
+        type: string
+      - name: location_note_link
+        label: Location note, link text (opens Instagram)
+        type: string
+      - name: location_note_after
+        label: Location note, after the link
+        type: string
+      - name: learn_title
+        label: "“What you will learn” title"
+        type: string
+      - name: learn
+        label: What you will learn
+        description: One line per item. Drag to reorder.
+        type: string
+        list: true
+      - name: date_label
+        label: Label “Date”
+        type: string
+      - name: time_label
+        label: Label “Time”
+        type: string
+      - name: time_text
+        label: Time line
+        description: "Use {time} for the start time."
+        type: string
+      - name: time_note
+        label: Time note
+        type: string
+      - name: your_time_label
+        label: "“Your time” label (shown to people outside Georgia)"
+        type: string
+      - name: duration_label
+        label: Label “Duration”
+        type: string
+      - name: location_label
+        label: Label “Location”
+        type: string
+      - name: calendar_button
+        label: Calendar button
+        type: string
+
+  # ------------------------------------------------------------------ PAYMENT
+  - name: payment
+    label: Payment
+    icon: CreditCard
+    type: file
+    path: content/payment.json
+    operations: false
+    fields:
+      - name: minimum_donation
+        label: Minimum donation
+        description: "A number. Shown wherever a text says {amount}."
+        type: number
+        required: true
+      - name: currency_symbol
+        label: Currency symbol
+        type: string
+      - name: title
+        label: Section title
+        description: "Use {amount} for the minimum donation."
+        type: string
+      - name: eyebrow
+        label: Small line above the title
+        type: string
+      - name: intro
+        label: Text under the title
+        type: text
+      - name: reference_label
+        label: Payment reference, label
+        type: string
+      - name: reference
+        label: Payment reference
+        type: string
+        required: true
+      - name: paypal_title
+        label: PayPal card title
+        type: string
+      - name: paypal_email_label
+        label: PayPal email, label
+        type: string
+      - name: paypal_email
+        label: PayPal email
+        type: string
+        required: true
+      - name: paypal_button
+        label: PayPal button
+        type: string
+      - name: banks
+        label: Bank accounts
+        description: Each one becomes a card on the page. Drag to reorder.
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Bank name
+            type: string
+            required: true
+          - name: beneficiary
+            label: Beneficiary
+            type: string
+            required: true
+          - name: iban
+            label: IBAN
+            type: string
+            required: true
+          - name: swift
+            label: SWIFT/BIC
+            type: string
+            required: true
+          - name: currency
+            label: Currency
+            type: string
+            required: true
+      - name: fee_note
+        label: Note under the cards
+        type: text
+      - name: beneficiary_label
+        label: Label “Beneficiary”
+        type: string
+      - name: iban_label
+        label: Label “IBAN”
+        type: string
+      - name: swift_label
+        label: Label “SWIFT/BIC”
+        type: string
+      - name: currency_label
+        label: Label “Currency”
+        type: string
+      - name: copy_button
+        label: Copy button
+        type: string
+      - name: copied_button
+        label: Copy button after a click
+        type: string
+
+  # ------------------------------------------------------------------ VIDEOS
+  - name: videos
+    label: Videos
+    icon: Video01
+    type: file
+    path: content/videos.json
+    operations: false
+    fields:
+      - name: title
+        label: Section title
+        type: string
+      - name: eyebrow
+        label: Small line above the title
+        type: string
+      - name: intro
+        label: Text under the title
+        type: text
+      - name: videos
+        label: Videos
+        description: "Vertical videos work best. MP4 loads fastest; a .mov from the phone also works but is heavier. Drag to reorder."
+        type: object
+        list: true
+        fields:
+          - name: video
+            label: Video
+            type: file
+            required: true
+            options:
+              media: videos
+              extensions: [mp4, mov, webm]
+          - name: poster
+            label: Cover picture (optional)
+            description: Shown before the video loads. Without it, a frame from the video is used.
+            type: image
+            options:
+              media: videos
+      - name: play_button
+        label: Play button
+        type: string
+      - name: cta_text
+        label: Line under the videos
+        description: "Use {date} for the workshop date."
+        type: string
+      - name: cta_button
+        label: Button under the videos
+        type: string
+
+  # ------------------------------------------------------------------ PAGE
+  - name: page
+    label: Page texts and photo
+    icon: Home01
+    type: file
+    path: content/page.json
+    operations: false
+    fields:
+      - name: photo
+        label: Main photo
+        type: image
+        required: true
+        options:
+          media: images
+      - name: photo_alt
+        label: Photo description (for blind visitors and search)
+        type: string
+      - name: first_name
+        label: First name
+        type: string
+        required: true
+      - name: last_name
+        label: Last name
+        type: string
+        required: true
+      - name: name_georgian
+        label: Name in Georgian
+        type: string
+      - name: hero_eyebrow
+        label: Small line above the name
+        description: "Use {day} for the workshop day."
+        type: string
+      - name: hero_text
+        label: Text under the name
+        type: text
+      - name: hero_button
+        label: Main button
+        type: string
+      - name: instagram
+        label: Instagram username
+        description: Without @ and without the link, for example *damigorde*.
+        type: string
+        required: true
+      - name: email
+        label: Contact email
+        type: string
+        required: true
+      - name: nav_bio
+        label: Menu, “Bio”
+        type: string
+      - name: nav_listen
+        label: Menu, “Listen”
+        type: string
+      - name: nav_workshop
+        label: Menu, “Workshop”
+        type: string
+      - name: nav_payment
+        label: Menu, “Payment”
+        type: string
+      - name: nav_button
+        label: Button in the menu
+        description: "Use {amount} for the minimum donation."
+        type: string
+      - name: closing_georgian
+        label: Big word at the end, in Georgian
+        type: string
+      - name: closing_text
+        label: Thank-you text at the end
+        type: text
+      - name: closing_button
+        label: End button 1 (opens Instagram)
+        type: string
+      - name: closing_button_2
+        label: End button 2 (opens email)
+        type: string
+      - name: footer
+        label: Footer
+        type: string
+      - name: countdown_before
+        label: Countdown, “Starts in”
+        type: string
+      - name: countdown_live
+        label: Countdown, while the workshop is on
+        type: string
+      - name: countdown_after
+        label: Countdown, after the workshop
+        type: string
+      - name: copied_message
+        label: Message after copying
+        type: string
+      - name: calendar_title
+        label: Calendar event, title
+        type: string
+      - name: calendar_description
+        label: Calendar event, description
+        type: text
+      - name: calendar_message
+        label: Message after the calendar download
+        type: string
+      - name: seo_title
+        label: Browser tab and Google title
+        type: string
+        required: true
+      - name: seo_description
+        label: Google description
+        type: text
+      - name: share_title
+        label: Title when the link is shared
+        type: string
+      - name: share_description
+        label: Text when the link is shared
+        type: text
+
+settings:
+  content:
+    merge: true

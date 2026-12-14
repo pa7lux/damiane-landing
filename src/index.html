@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{page.seo_title}}</title>
+  <meta name="description" content="{{page.seo_description}}">
+  <meta property="og:title" content="{{page.share_title}}">
+  <meta property="og:description" content="{{page.share_description}}">
+  <meta property="og:image" content="{{page.photo_og}}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=Noto+Serif+Georgian:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v={{build.version}}">
+</head>
+<body>
+  <a class="skip" href="#bio">Skip to content</a>
+
+  <header class="nav" data-nav>
+    <a class="nav__brand" href="#top" aria-label="Back to top">{{page.initials}}</a>
+    <nav aria-label="Sections">
+      <ul class="nav__links">
+        <li><a href="#bio" data-link>{{page.nav_bio}}</a></li>
+        <li><a href="#listen" data-link>{{page.nav_listen}}</a></li>
+        <li><a href="#workshop" data-link>{{page.nav_workshop}}</a></li>
+        <li><a href="#payment" data-link>{{page.nav_payment}}</a></li>
+      </ul>
+    </nav>
+    <a class="nav__cta btn btn--dark" href="#payment">{{page.nav_button}}</a>
+  </header>
+
+  <main id="top">
+    <!-- BIO / HERO -->
+    <section class="hero" id="bio" aria-labelledby="hero-title">
+      <div class="hero__text">
+        <p class="eyebrow reveal">{{page.hero_eyebrow}}</p>
+        <h1 class="hero__title reveal" id="hero-title">
+          {{page.first_name}}<br>{{page.last_name}}
+        </h1>
+        <p class="hero__ka reveal" lang="ka" aria-hidden="true">{{page.name_georgian}}</p>
+        <p class="hero__lead reveal">
+          {{page.hero_text}}
+        </p>
+        <div class="hero__actions reveal">
+          <a class="btn btn--accent" href="#listen">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l12-7.2a1 1 0 0 0 0-1.72l-12-7.2A1 1 0 0 0 7 4.8Z" fill="currentColor"/></svg>
+            {{page.hero_button}}
+          </a>
+          <a class="btn btn--ghost" href="{{page.instagram_url}}" target="_blank" rel="noopener">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg>
+            @{{page.instagram}}
+          </a>
+        </div>
+      </div>
+
+      <figure class="hero__photo">
+        <img src="{{page.photo_rel}}" width="{{page.photo_width}}" height="{{page.photo_height}}"
+             alt="{{page.photo_alt}}">
+        <figcaption>
+          <span class="dot" aria-hidden="true"></span>
+          <span data-countdown>{{when.date}} · {{when.time}} Tbilisi</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- LISTEN -->
+    <section class="section listen" id="listen" aria-labelledby="listen-title">
+      <div class="section__head">
+        <p class="eyebrow">{{videos.eyebrow}}</p>
+        <h2 id="listen-title">{{videos.title}}</h2>
+        <p class="section__lead">
+          {{videos.intro}}
+        </p>
+      </div>
+
+      <div class="clips">
+{{{blocks.videos}}}
+      </div>
+
+      <div class="listen__cta">
+        <p>{{videos.cta_text}}</p>
+        <a class="btn btn--dark" href="#workshop">{{videos.cta_button}}</a>
+      </div>
+    </section>
+
+    <!-- WORKSHOP -->
+    <section class="section" id="workshop" aria-labelledby="workshop-title">
+      <div class="section__head">
+        <p class="eyebrow">{{workshop.eyebrow}}</p>
+        <h2 id="workshop-title">{{workshop.title}}</h2>
+      </div>
+
+      <div class="details">
+        <dl class="facts">
+          <div class="fact reveal">
+            <dt>{{workshop.date_label}}</dt>
+            <dd>{{when.date}}, {{when.year}}</dd>
+          </div>
+          <div class="fact reveal">
+            <dt>{{workshop.time_label}}</dt>
+            <dd>{{workshop.time_text}} <span class="muted">{{workshop.time_note}}</span>
+              <span class="local" data-localtime hidden></span>
+            </dd>
+          </div>
+          <div class="fact reveal">
+            <dt>{{workshop.duration_label}}</dt>
+            <dd>{{workshop.duration}}</dd>
+          </div>
+          <div class="fact reveal">
+            <dt>{{workshop.location_label}}</dt>
+            <dd>{{workshop.location}}
+              <span class="muted">{{workshop.location_note_before}} <a href="{{page.instagram_url}}" target="_blank" rel="noopener">{{workshop.location_note_link}}</a> {{workshop.location_note_after}}</span>
+            </dd>
+          </div>
+          <div class="fact fact--actions reveal">
+            <button class="btn btn--dark" type="button" data-ics>{{workshop.calendar_button}}</button>
+          </div>
+        </dl>
+
+        <div class="learn">
+          <h3>{{workshop.learn_title}}</h3>
+          <ol class="learn__list">
+{{{blocks.learn}}}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAYMENT -->
+    <section class="section" id="payment" aria-labelledby="payment-title">
+      <div class="section__head">
+        <p class="eyebrow">{{payment.eyebrow}}</p>
+        <h2 id="payment-title">{{payment.title}}</h2>
+        <p class="section__lead">
+          {{payment.intro}}
+        </p>
+      </div>
+
+      <div class="ref reveal">
+        <div>
+          <span class="ref__label">{{payment.reference_label}}</span>
+          <span class="ref__value">{{payment.reference}}</span>
+        </div>
+        <button class="copy" type="button" data-copy="{{payment.reference}}" aria-label="Copy {{payment.reference_label}}">{{payment.copy_button}}</button>
+      </div>
+
+      <div class="pay">
+        <article class="card reveal">
+          <header class="card__head">
+            <span class="card__num">1</span>
+            <h3>{{payment.paypal_title}}</h3>
+          </header>
+          <dl class="rows">
+            <div class="row">
+              <dt>{{payment.paypal_email_label}}</dt>
+              <dd class="nowrap"><a href="mailto:{{payment.paypal_email}}">{{payment.paypal_email}}</a></dd>
+              <button class="copy" type="button" data-copy="{{payment.paypal_email}}" aria-label="Copy {{payment.paypal_title}} {{payment.paypal_email_label}}">{{payment.copy_button}}</button>
+            </div>
+          </dl>
+          <a class="btn btn--dark card__btn" href="https://www.paypal.com/myaccount/transfer/homepage/pay" target="_blank" rel="noopener">{{payment.paypal_button}}</a>
+        </article>
+{{{blocks.banks}}}
+      </div>
+
+      <p class="note">{{payment.fee_note}}</p>
+    </section>
+
+    <!-- CLOSING -->
+    <section class="closing" aria-label="Thank you">
+      <p class="closing__ka" lang="ka" aria-hidden="true">{{page.closing_georgian}}</p>
+      <p class="closing__text">
+        {{page.closing_text}}
+      </p>
+      <div class="closing__actions">
+        <a class="btn btn--accent" href="{{page.instagram_url}}" target="_blank" rel="noopener">{{page.closing_button}}</a>
+        <a class="btn btn--ghost btn--on-dark" href="mailto:{{page.email}}">{{page.closing_button_2}}</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>{{page.footer}}</span>
+    <span><a href="{{page.instagram_url}}" target="_blank" rel="noopener">Instagram</a> · <a href="mailto:{{page.email}}">{{page.email}}</a></span>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+
+  <script type="application/json" id="site-data">{{{build.json}}}</script>
+  <script src="script.js?v={{build.version}}" defer></script>
+</body>
+</html>

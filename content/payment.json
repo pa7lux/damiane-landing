@@ -1,0 +1,36 @@
+{
+  "minimum_donation": 10,
+  "currency_symbol": "€",
+  "eyebrow": "03 · Payment",
+  "title": "Donation-based, from {amount}",
+  "intro": "The minimum contribution is {amount} per person. You are welcome to give more if you want to support my work and help preserve and promote traditional Georgian music.",
+  "reference_label": "Payment reference",
+  "reference": "Georgian Folk Singing Workshop",
+  "copy_button": "Copy",
+  "copied_button": "Copied",
+  "paypal_title": "PayPal",
+  "paypal_email_label": "Email",
+  "paypal_email": "damigorde@gmail.com",
+  "paypal_button": "Open PayPal",
+  "beneficiary_label": "Beneficiary",
+  "iban_label": "IBAN",
+  "swift_label": "SWIFT/BIC",
+  "currency_label": "Currency",
+  "banks": [
+    {
+      "name": "Bank of Georgia",
+      "beneficiary": "Damiane Gordeladze",
+      "iban": "GE87BG0000000366021178",
+      "swift": "BAGAGE22",
+      "currency": "EUR"
+    },
+    {
+      "name": "TBC Bank",
+      "beneficiary": "Damiane Gordeladze",
+      "iban": "GE18TB7237745068100028",
+      "swift": "TBCBGE22",
+      "currency": "EUR"
+    }
+  ],
+  "fee_note": "Please make sure any bank transfer fees are covered by the sender."
+}

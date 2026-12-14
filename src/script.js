@@ -2,10 +2,11 @@
   const root = document.documentElement;
   root.classList.add("js");
 
-  // Workshop: Saturday, December 19, 2026, 21:00 Tbilisi (UTC+4) = 17:00 UTC
-  const START = new Date("2026-12-19T17:00:00Z");
-  const END = new Date(START.getTime() + 75 * 60 * 1000);
-  const TITLE = "Georgian folk singing workshop with Damiane Gordeladze";
+  // Date, times and texts come from content/*.json via build.mjs
+  const DATA = JSON.parse(document.getElementById("site-data").textContent);
+  const T = DATA.texts;
+  const START = new Date(DATA.start);
+  const END = new Date(DATA.end);
 
   /* ---------- Hero image reveal ---------- */
   const heroImg = document.querySelector(".hero__photo img");
@@ -184,9 +185,9 @@
     btn.addEventListener("click", async () => {
       const ok = await copyText(btn.dataset.copy);
       if (!ok) return showToast("Could not copy, please select the text");
-      btn.textContent = "Copied";
+      btn.textContent = T.copiedButton;
       btn.classList.add("is-done");
-      showToast(`Copied: ${btn.dataset.copy}`);
+      showToast(`${T.copied} ${btn.dataset.copy}`);
       setTimeout(() => { btn.textContent = label; btn.classList.remove("is-done"); }, 1600);
     });
   });
@@ -196,14 +197,14 @@
   const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
   const tick = () => {
     const now = new Date();
-    if (now >= END) { countdown.textContent = "Thank you for singing with us"; return; }
-    if (now >= START) { countdown.textContent = "Live now on Zoom · link in Instagram bio"; return; }
+    if (now >= END) { countdown.textContent = T.after; return; }
+    if (now >= START) { countdown.textContent = T.live; return; }
     const ms = START - now;
     const d = Math.floor(ms / 864e5);
     const h = Math.floor((ms % 864e5) / 36e5);
     const m = Math.floor((ms % 36e5) / 6e4);
     const parts = d > 0 ? [plural(d, "day"), plural(h, "hour")] : [plural(h, "hour"), plural(m, "min")];
-    countdown.textContent = `Starts in ${parts.join(" ")} · Dec 19, 9:00 PM Tbilisi`;
+    countdown.textContent = `${T.before} ${parts.join(" ")} · ${DATA.when}`;
   };
   tick();
   setInterval(tick, 30000);
@@ -216,25 +217,26 @@
       const fmt = new Intl.DateTimeFormat(undefined, {
         weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short",
       });
-      localEl.textContent = `Your time: ${fmt.format(START)}`;
+      localEl.textContent = `${T.yourTime} ${fmt.format(START)}`;
       localEl.hidden = false;
     }
   } catch { /* keep Tbilisi time only */ }
 
   /* ---------- Add to calendar (.ics) ---------- */
+  const icsText = (s) => String(s).replace(/\\/g, "\\\\").replace(/([,;])/g, "\\$1").replace(/\n/g, "\\n");
   const icsDate = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
   document.querySelector("[data-ics]").addEventListener("click", () => {
     const ics = [
       "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//damigorde//workshop//EN", "CALSCALE:GREGORIAN",
       "BEGIN:VEVENT",
-      "UID:georgian-folk-workshop-20261219@damigorde",
+      `UID:${DATA.uid}`,
       `DTSTAMP:${icsDate(new Date())}`,
       `DTSTART:${icsDate(START)}`,
       `DTEND:${icsDate(END)}`,
-      `SUMMARY:${TITLE}`,
-      "DESCRIPTION:A traditional Adjarian folk song\\, Georgian polyphonic singing and simple dance steps. The Zoom link will be in the Instagram bio: https://www.instagram.com/damigorde/",
-      "LOCATION:Online via Zoom",
-      "URL:https://www.instagram.com/damigorde/",
+      `SUMMARY:${icsText(T.calendarTitle)}`,
+      `DESCRIPTION:${icsText(T.calendarDescription)}`,
+      `LOCATION:${icsText(T.calendarLocation)}`,
+      `URL:${DATA.instagramUrl}`,
       "BEGIN:VALARM", "TRIGGER:-PT30M", "ACTION:DISPLAY", "DESCRIPTION:Workshop starts in 30 minutes", "END:VALARM",
       "END:VEVENT", "END:VCALENDAR",
     ].join("\r\n");
@@ -244,6 +246,6 @@
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    showToast("Calendar file downloaded");
+    showToast(T.calendarMessage);
   });
 })();
