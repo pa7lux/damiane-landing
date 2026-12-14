@@ -1,20 +1,12 @@
 {
-  "starts_at": "2026-12-19T21:00",
+  "starts_at": "2026-12-26T21:00",
   "duration": "60–75 minutes",
-  "eyebrow": "02 · Workshop",
   "title": "Sing and dance an Adjarian folk song",
-  "date_label": "Date",
-  "time_label": "Time",
-  "time_text": "{time} Tbilisi time",
-  "time_note": "(UTC+4)",
-  "your_time_label": "Your time:",
-  "duration_label": "Duration",
-  "location_label": "Location",
+  "eyebrow": "02 · Workshop",
   "location": "Online via Zoom",
   "location_note_before": "The link goes up in the",
   "location_note_link": "Instagram bio",
   "location_note_after": "before the start",
-  "calendar_button": "Add to calendar",
   "learn_title": "What you will learn",
   "learn": [
     "A traditional Adjarian folk song",
@@ -22,5 +14,13 @@
     "Georgian lyrics and pronunciation",
     "Simple traditional Adjarian dance steps",
     "The cultural background of the song"
-  ]
+  ],
+  "date_label": "Date",
+  "time_label": "Time",
+  "time_text": "{time} Tbilisi time",
+  "time_note": "(UTC+4)",
+  "your_time_label": "Your time:",
+  "duration_label": "Duration",
+  "location_label": "Location",
+  "calendar_button": "Add to calendar"
 }
