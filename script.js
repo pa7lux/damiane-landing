@@ -2,8 +2,8 @@
   const root = document.documentElement;
   root.classList.add("js");
 
-  // Workshop: Saturday, December 12, 2026, 21:00 Tbilisi (UTC+4) = 17:00 UTC
-  const START = new Date("2026-12-12T17:00:00Z");
+  // Workshop: Saturday, December 19, 2026, 21:00 Tbilisi (UTC+4) = 17:00 UTC
+  const START = new Date("2026-12-19T17:00:00Z");
   const END = new Date(START.getTime() + 75 * 60 * 1000);
   const TITLE = "Georgian folk singing workshop with Damiane Gordeladze";
 
@@ -203,7 +203,7 @@
     const h = Math.floor((ms % 864e5) / 36e5);
     const m = Math.floor((ms % 36e5) / 6e4);
     const parts = d > 0 ? [plural(d, "day"), plural(h, "hour")] : [plural(h, "hour"), plural(m, "min")];
-    countdown.textContent = `Starts in ${parts.join(" ")} · Dec 12, 9:00 PM Tbilisi`;
+    countdown.textContent = `Starts in ${parts.join(" ")} · Dec 19, 9:00 PM Tbilisi`;
   };
   tick();
   setInterval(tick, 30000);
@@ -227,7 +227,7 @@
     const ics = [
       "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//damigorde//workshop//EN", "CALSCALE:GREGORIAN",
       "BEGIN:VEVENT",
-      "UID:georgian-folk-workshop-20261212@damigorde",
+      "UID:georgian-folk-workshop-20261219@damigorde",
       `DTSTAMP:${icsDate(new Date())}`,
       `DTSTART:${icsDate(START)}`,
       `DTEND:${icsDate(END)}`,
