@@ -1,0 +1,13 @@
+{
+  "eyebrow": "01 · Listen",
+  "title": "Listen before you join",
+  "intro": "A Tushetian lament I sing alone, and two songs I sing with the children in my family. Georgian polyphony is passed on by ear, voice by voice, from one generation to the next, and this is how we will learn it together.",
+  "play_button": "Play with sound",
+  "videos": [
+    { "video": "/video/lament.mp4", "poster": "/video/lament.jpg" },
+    { "video": "/video/tsqalni.mp4", "poster": "/video/tsqalni.jpg" },
+    { "video": "/video/student.mp4", "poster": "/video/student.jpg" }
+  ],
+  "cta_text": "Want to sing like this? The next workshop is on {date}.",
+  "cta_button": "See the workshop"
+}
